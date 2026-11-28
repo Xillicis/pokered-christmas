@@ -74,7 +74,31 @@ DisplayTextIDInit::
 	call CopyScreenTileBufferToVRAM ; transfer background in WRAM to VRAM
 	xor a
 	ldh [hWY], a ; put the window on the screen
+
+	call HideSnowSprites
+	call DelayFrame
 	call LoadFontTilePatterns
 	ld a, $01
 	ldh [hAutoBGTransferEnabled], a ; enable continuous WRAM to VRAM transfer each V-blank
 	ret
+
+; Hide snowflake sprites without affecting player or NPC sprites.
+HideSnowSprites:
+    ld hl, wShadowOAMSprite32
+    ld b, 8
+    ld de, OBJ_SIZE
+.loop
+    inc hl
+    inc hl
+    ld a, [hld] ; OAM tile ID
+    dec hl      ; OAM Y coordinate
+    cp $fc
+    jr nz, .next
+
+    ld [hl], SCREEN_HEIGHT_PX + OAM_Y_OFS
+
+.next
+    add hl, de
+    dec b
+    jr nz, .loop
+    ret

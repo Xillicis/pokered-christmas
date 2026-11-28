@@ -127,6 +127,13 @@ CloseTextDisplay::
 	ldh [hLoadedROMBank], a
 	ld [rROMB], a
 	call InitMapSprites ; reload sprite tile pattern data (since it was partially overwritten by text tile patterns)
+
+	; Restore snowflake graphics overwritten by the font.
+	ld de, SnowTile
+	ld hl, vNPCSprites tile SNOW_TILE
+	lb bc, BANK(SnowTile), 1
+	call CopyVideoData
+
 	ld hl, wFontLoaded
 	res BIT_FONT_LOADED, [hl]
 	ld a, [wStatusFlags6]

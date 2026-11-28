@@ -58,7 +58,7 @@ IF DEF(_DEBUG)
 	ld a, STRENGTH
 	ld [hl], a
 	ld hl, wPartyMon1PP
-	ld a, 15
+	ld a, 6
 	ld [hli], a
 	ld a, 30
 	ld [hli], a
